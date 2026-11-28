@@ -119,8 +119,7 @@ def system_report() -> dict:
         libass = audio.has_libass()
         checks.append(_check("ffmpeg subtitle burning (libass)", "ok" if libass else "fail",
                              "available" if libass else "this ffmpeg was built without libass",
-                             "Install a full ffmpeg build (e.g. from gyan.dev on Windows, Homebrew on "
-                             "macOS) to burn subtitles."))
+                             audio.LIBASS_MISSING_MSG))
         encs = audio.encoders()
         nvenc = "h264_nvenc" in encs
         if dev["gpus"]:

@@ -195,7 +195,9 @@ else
   ok "Homebrew found"
   NEED=""
   brew list --versions python@3.12 >/dev/null 2>&1 || NEED="$NEED python@3.12"
-  brew list --versions ffmpeg >/dev/null 2>&1 || NEED="$NEED ffmpeg"
+  # Homebrew's regular "ffmpeg" has no libass (needed to burn subtitles) since Jan 2026;
+  # "ffmpeg-full" has it. It is keg-only (not on PATH); Lisan finds it on its own.
+  brew list --versions ffmpeg-full >/dev/null 2>&1 || NEED="$NEED ffmpeg-full"
   if [ -n "$NEED" ]; then
     info "Installing with Homebrew:$NEED (a few minutes)"
     # shellcheck disable=SC2086
@@ -395,12 +397,18 @@ ok "Python packages installed"
 
 # ------------------------------------------------------------------ 6. ffmpeg
 step "Checking ffmpeg (needed to read and write video)"
-if have ffmpeg && have ffprobe; then
+MAC_FF=""
+for d in /opt/homebrew/opt/ffmpeg-full/bin /usr/local/opt/ffmpeg-full/bin; do
+  if [ -x "$d/ffmpeg" ]; then MAC_FF="$d"; break; fi
+done
+if [ -n "$MAC_FF" ]; then
+  ok "ffmpeg found: $MAC_FF/ffmpeg (Homebrew ffmpeg-full)"
+elif have ffmpeg && have ffprobe; then
   ok "ffmpeg found: $(command -v ffmpeg)"
 elif [ -x "$ROOT/tools/ffmpeg/bin/ffmpeg" ] && [ -x "$ROOT/tools/ffmpeg/bin/ffprobe" ]; then
   ok "ffmpeg found in tools/ffmpeg/bin"
 else
-  warn "ffmpeg is missing. Linux: install the 'ffmpeg' package. macOS: brew install ffmpeg"
+  warn "ffmpeg is missing. Linux: install the 'ffmpeg' package. macOS: brew install ffmpeg-full"
 fi
 
 # ------------------------------------------------------------------ 7. Ollama (optional)

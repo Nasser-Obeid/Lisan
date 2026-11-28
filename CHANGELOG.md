@@ -6,6 +6,17 @@ All notable changes to Lisan are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **macOS: burning subtitles failed.** Since January 2026 Homebrew's regular `ffmpeg` no longer
+  includes libass. The installer now installs `ffmpeg-full`, Lisan finds it automatically, and if
+  an ffmpeg without libass is used, burning stops with a clear message explaining the fix.
+- **Windows: Cancel could hang during burning or audio extraction** when ffmpeg was installed as a
+  launcher (for example by Chocolatey): only the launcher was stopped, not the real ffmpeg. Lisan
+  now stops the whole process tree.
+- **CI:** macOS uses `ffmpeg-full`; failing tests are posted as annotations that are readable
+  without signing in to GitHub; updated GitHub Actions versions.
+
 ## [1.0.0] - Initial release
 
 The first public release. Lisan grew out of a single script, `add_arabic_subs.py`

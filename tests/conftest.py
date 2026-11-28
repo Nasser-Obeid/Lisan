@@ -85,3 +85,40 @@ def silent_video(media_dir) -> Path:
 @pytest.fixture(scope="session")
 def audio_only(media_dir) -> Path:
     return _make_test_video(media_dir / "tone.m4a", video=False)
+
+
+# ------------------------------------------------------------------ libass (burn-in) availability
+def _has_libass() -> bool:
+    if not HAS_FFMPEG:
+        return False
+    try:
+        from lisan.core import audio as _audio
+        return _audio.has_libass()
+    except Exception:
+        return False
+
+
+HAS_LIBASS = _has_libass()
+# Homebrew's regular "ffmpeg" has no libass since Jan 2026 ("brew install ffmpeg-full" has it).
+requires_libass = pytest.mark.skipif(not HAS_LIBASS, reason="this ffmpeg has no libass (cannot burn)")
+
+
+# ------------------------------------------------------------------ GitHub Actions annotations
+# Full CI logs need a GitHub login, but annotations are public. Post each failing test as an
+# annotation so anyone can see *what* failed from the run page.
+import os as _os  # noqa: E402
+
+
+def pytest_runtest_logreport(report):
+    if _os.environ.get("GITHUB_ACTIONS") != "true" or not report.failed:
+        return
+    text = str(getattr(report, "longreprtext", "") or report.longrepr or "")
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    errs = [ln for ln in lines if ln.lstrip().startswith("E ")]
+    msg = "\n".join((errs or lines)[-12:])[:1500]
+    msg = msg.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+    title = f"{report.nodeid} ({report.when})".replace(",", "%2C").replace("::", " :: ")
+    out = sys.__stdout__
+    if out is not None:
+        out.write(f"\n::error title={title}::{msg}\n")
+        out.flush()

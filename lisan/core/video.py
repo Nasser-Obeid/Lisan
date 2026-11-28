@@ -112,6 +112,9 @@ def burn(video: str, ass_path_or_cues, out_path: str, style: StyleConfig, cfg: O
     if not info.get("has_video"):
         reporter.log(f"'{Path(video).name}' has no video picture; skipping burn-in.", "warning")
         return ""
+    from .audio import LIBASS_MISSING_MSG, has_libass
+    if not has_libass():
+        raise RuntimeError(LIBASS_MISSING_MSG)
     out = Path(out_path).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="lisan-burn-"))

@@ -4,13 +4,14 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
 
 import pytest
 
-from conftest import requires_ffmpeg
+from conftest import requires_ffmpeg, requires_libass
 from lisan.config import OutputConfig, StyleConfig
 from lisan.core import audio, video
 from lisan.models import Cue
@@ -110,6 +111,7 @@ def _write_two_cue_ass(path: Path) -> None:
         "Dialogue: 0,0:00:02.00,0:00:03.80,Default,,0,0,0,,SECOND CUE\n", encoding="utf-8")
 
 
+@requires_libass
 def test_burn_with_libx264(test_video, tmp_path):
     ass = tmp_path / "two cues.ass"
     _write_two_cue_ass(ass)
@@ -131,6 +133,7 @@ def test_burn_with_libx264(test_video, tmp_path):
     assert any(k == "progress" for k, _ in events)
 
 
+@requires_libass
 def test_burn_from_cues_and_encoder_fallback(test_video, tmp_path):
     cues = [Cue(0.2, 1.8, "مرحبا بالعالم"), Cue(2.0, 3.8, "Second")]
     out = tmp_path / "fallback.mp4"
@@ -186,4 +189,31 @@ def test_embed_two_tracks(test_video, tmp_path, container, codec):
 
 def test_encoders_listed():
     assert "libx264" in audio.encoders()
+
+
+@requires_libass
+def test_has_libass():
     assert audio.has_libass()
+
+
+def test_burn_without_libass_gives_clear_error(test_video, tmp_path, monkeypatch):
+    monkeypatch.setattr(audio, "has_libass", lambda: False)
+    with pytest.raises(RuntimeError, match="ffmpeg-full"):
+        video.burn(str(test_video), [Cue(0.2, 1.0, "x")], str(tmp_path / "o.mp4"), StyleConfig(),
+                   OutputConfig(), None, CancelToken())
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows launcher (shim) behaviour")
+def test_cancel_kills_real_ffmpeg_behind_a_launcher(tmp_path, monkeypatch):
+    """Chocolatey installs ffmpeg as a launcher that starts the real ffmpeg.exe. Cancel must
+    stop the real one too, otherwise we wait for it to finish (60 s here)."""
+    shim = tmp_path / "ffmpeg_shim.bat"
+    shim.write_text(f'@"{audio.ffmpeg_path()}" %*\n', encoding="utf-8")
+    monkeypatch.setattr(audio, "ffmpeg_path", lambda: str(shim))
+    token = CancelToken()
+    threading.Timer(1.5, token.cancel).start()
+    t0 = time.monotonic()
+    with pytest.raises(Cancelled):
+        audio.run_ffmpeg(["-y", "-re", "-f", "lavfi", "-i", "testsrc=duration=60", "-f", "null", "-"],
+                         None, token, duration=60)
+    assert time.monotonic() - t0 < 15

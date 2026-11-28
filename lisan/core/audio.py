@@ -28,7 +28,7 @@ class NoAudioError(RuntimeError):
 
 
 FFMPEG_MISSING_MSG = ("ffmpeg was not found. Install it (Windows: run scripts/setup or "
-                      "'winget install Gyan.FFmpeg'; macOS: 'brew install ffmpeg'; Linux: "
+                      "'winget install Gyan.FFmpeg'; macOS: 'brew install ffmpeg-full'; Linux: "
                       "'sudo apt install ffmpeg'), or put ffmpeg in <Lisan folder>/tools/ffmpeg/bin.")
 
 
@@ -45,8 +45,19 @@ def _bundled_dirs() -> list[Path]:
     return dirs
 
 
+#: Homebrew's regular "ffmpeg" formula was slimmed down in January 2026 and no longer includes
+#: libass, which burning subtitles needs. "ffmpeg-full" has it but is keg-only (not on PATH),
+#: so on macOS we look there first.
+_MAC_FULL_DIRS = [Path("/opt/homebrew/opt/ffmpeg-full/bin"), Path("/usr/local/opt/ffmpeg-full/bin")]
+
+
 @lru_cache(maxsize=None)
 def _find(name: str) -> str | None:
+    if sys.platform == "darwin":
+        for d in _MAC_FULL_DIRS:
+            cand = d / name
+            if cand.is_file():
+                return str(cand)
     p = shutil.which(name)
     if p:
         return p
@@ -259,6 +270,39 @@ def _fmt_t(t: float) -> str:
     return f"{h}:{m:02}:{s:02}" if h else f"{m}:{s:02}"
 
 
+def kill_process_tree(proc: subprocess.Popen) -> None:
+    """Stop ``proc`` and everything it started.
+
+    On Windows, ffmpeg is often a small launcher ("shim", e.g. Chocolatey's) that starts the
+    real ffmpeg.exe. Killing only the launcher leaves the real ffmpeg running and still writing
+    to our pipes, so a cancel would hang until it finished. ``taskkill /T`` kills the tree;
+    it must run while the parent is still alive.
+    """
+    try:
+        if proc.poll() is not None:
+            return
+    except Exception:
+        return
+    if sys.platform == "win32":
+        try:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True,
+                           timeout=15, **no_window_kwargs())
+        except Exception:
+            pass
+    try:
+        if proc.poll() is None:
+            proc.kill()
+    except Exception:
+        pass
+
+
+LIBASS_MISSING_MSG = (
+    "This ffmpeg cannot burn subtitles (it was built without libass). "
+    "macOS: run 'brew install ffmpeg-full' (Homebrew's regular ffmpeg no longer includes libass). "
+    "Windows: run 'winget install -e --id Gyan.FFmpeg'. Linux: install your distribution's "
+    "full ffmpeg package. Subtitle files (.srt) and selectable tracks still work without it.")
+
+
 def run_ffmpeg(args: list[str], reporter: Reporter | None, cancel: CancelToken | None,
                duration: float | None = None, cwd: str | None = None) -> None:
     """Run ``ffmpeg <args>`` with -progress pipe:1, report progress, kill on cancel.
@@ -286,11 +330,7 @@ def run_ffmpeg(args: list[str], reporter: Reporter | None, cancel: CancelToken |
     t_err.start()
 
     def _kill() -> None:
-        try:
-            if proc.poll() is None:
-                proc.kill()
-        except Exception:
-            pass
+        kill_process_tree(proc)
 
     unregister = cancel.register(_kill) if cancel is not None else (lambda: None)
     try:

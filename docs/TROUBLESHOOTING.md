@@ -197,11 +197,19 @@ Lisan folder under `tools/ffmpeg/bin`.
   copy. By hand: download [ffmpeg-release-essentials.zip](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip),
   open it, and copy `ffmpeg.exe` and `ffprobe.exe` from its `bin` folder into
   `<Lisan folder>\tools\ffmpeg\bin\`.
-- **macOS:** `brew install ffmpeg`
+- **macOS:** `brew install ffmpeg-full`. Since January 2026, Homebrew's regular `ffmpeg` package
+  no longer includes libass, which Lisan needs to burn subtitles into the video. `ffmpeg-full`
+  does; Lisan finds it automatically even though Homebrew doesn't put it on your `PATH`.
 - **Linux:** `sudo apt install ffmpeg` / `sudo dnf install ffmpeg` (Fedora: enable
   [RPM Fusion](https://rpmfusion.org) first; the default `ffmpeg-free` cannot encode H.264 for
   burned videos) / `sudo pacman -S ffmpeg`.
 - **Restart Lisan** after installing ffmpeg, so it sees the new `PATH`.
+
+**"This ffmpeg cannot burn subtitles (it was built without libass)"**: your ffmpeg can read and
+write video but not draw subtitles on it. `.srt` files and selectable tracks still work. To burn
+subtitles, install a full build: macOS `brew install ffmpeg-full`, Windows
+`winget install -e --id Gyan.FFmpeg`, Linux your distribution's regular `ffmpeg` package.
+**Check system** shows whether libass is available.
 
 ### Ollama is not running, or model not found
 

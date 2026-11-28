@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 import lisan_test_helpers as H
-from conftest import requires_ffmpeg
+from conftest import requires_ffmpeg, requires_libass
 from lisan.config import JobConfig
 from lisan.core import pipeline
 from lisan.core.writers import read_srt
@@ -104,6 +104,7 @@ def ffprobe_streams(path) -> list[dict]:
     return json.loads(r.stdout)["streams"]
 
 
+@requires_libass
 def test_run_job_end_to_end(video, tmp_path, fakes):
     cfg = make_cfg(tmp_path)
     events, rep = recorder()
@@ -231,6 +232,7 @@ def test_validation_errors(video, tmp_path, fakes, audio_only):
     assert all(Path(f).suffix == ".srt" for f in res.files)
 
 
+@requires_libass
 def test_transcript_txt_roundtrip_and_edit(video, tmp_path, fakes):
     cfg = make_cfg(tmp_path)
     transcript = pipeline.transcribe_video(video, cfg, None, CancelToken())
@@ -264,6 +266,7 @@ def test_transcript_txt_roundtrip_and_edit(video, tmp_path, fakes):
     assert "Lisan" in again.sentences[0].text
 
 
+@requires_libass
 def test_burn_existing(video, tmp_path, fakes):
     srt = tmp_path / "My Video.ar.srt"
     srt.write_text("1\n00:00:00,500 --> 00:00:02,000\n\u200fمرحبا\n\n2\n00:00:02,200 --> 00:00:03,500\n"
@@ -281,6 +284,7 @@ def test_job_stage_names():
     assert pipeline.job_stage_names(cfg) == pipeline.TRANSCRIBE_STAGES + ["Writing subtitles"]
 
 
+@requires_libass
 def test_cli_flows(video, tmp_path, fakes, capsys):
     from lisan import cli
     out = tmp_path / "cli out"
@@ -314,6 +318,7 @@ def test_cli_flows(video, tmp_path, fakes, capsys):
     assert cli.main([]) == 2
 
 
+@requires_libass
 def test_review_deletion_without_edits_is_kept(video, tmp_path, fakes):
     cfg = make_cfg(tmp_path)
     transcript = pipeline.transcribe_video(video, cfg, None, CancelToken())
