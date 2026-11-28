@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lisan"
+dynamic = ["version"]
+description = "Local AI subtitles and multi-language translation for content creators (Whisper + LLMs)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "The Lisan contributors" }]
+keywords = ["subtitles", "captions", "whisper", "translation", "srt", "ffmpeg", "ollama", "video"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+# Keep in sync with requirements.txt.
+dependencies = [
+    "PySide6-Essentials>=6.6",
+    "faster-whisper>=1.1.0",
+    "punctuators>=0.0.7",
+    "requests>=2.28",
+    "numpy",
+]
+
+[project.optional-dependencies]
+# Keep in sync with requirements-full.txt. PyTorch itself is installed by the installer from the
+# right index (CUDA 12.8 / CPU / macOS default); `pip install lisan[full]` gets PyPI's default build.
+full = [
+    "transformers>=4.51",
+    "accelerate>=0.30",
+    "bitsandbytes>=0.45; sys_platform != 'darwin'",
+    "sentencepiece",
+    "protobuf",
+    "safetensors",
+]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/Nasser-Obeid/Lisan"
+Documentation = "https://github.com/Nasser-Obeid/Lisan/tree/main/docs"
+Issues = "https://github.com/Nasser-Obeid/Lisan/issues"
+Changelog = "https://github.com/Nasser-Obeid/Lisan/blob/main/CHANGELOG.md"
+
+[project.gui-scripts]
+lisan = "lisan.__main__:main"
+
+[project.scripts]
+lisan-cli = "lisan.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "lisan.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["lisan*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.qss", "*.png", "*.svg", "*.ico", "*.ttf", "*.otf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

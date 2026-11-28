@@ -1,0 +1,16 @@
+# Normalise text files; keep the line endings each platform's shell needs.
+* text=auto
+
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+
+*.sh      text eol=lf
+*.command text eol=lf
+*.py      text eol=lf
+
+*.ico     binary
+*.png     binary
+*.jpg     binary
+*.ttf     binary
+*.otf     binary

@@ -1,0 +1,15 @@
+# Full install: local translation models (Hugging Face Transformers, NLLB-200).
+#
+# PyTorch ("torch") is NOT listed here on purpose. The installers install it first from the
+# right place for your computer:
+#   NVIDIA GPU (Windows/Linux): pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   no NVIDIA GPU (Windows/Linux): pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   macOS: pip install torch   (Apple GPU / MPS support included)
+# Installing it from this file would get the CPU-only build on Windows.
+-r requirements.txt
+transformers>=4.51
+accelerate>=0.30
+bitsandbytes>=0.45; sys_platform != "darwin"
+sentencepiece
+protobuf
+safetensors

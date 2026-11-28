@@ -1,0 +1,255 @@
+====================================================================================================
+Lisan re-segmentation demo: 'Timeline 1.en.srt' (old script) vs Lisan's segmentation
+NOTE: the punctuation-restoration model (punctuators) is not installed in this environment,
+      so the pause-based HEURISTIC fallback was used. With the model installed, the long
+      lowercase stretches also get commas, question marks and proper casing.
+Word timings are synthesised from the old cues (proportional to word length), so pauses
+exist only where the old file had gaps between cues. Single-word cues such as 'How' or 'I'
+remain where the old file shows a real silence of 1 s or more after the word.
+====================================================================================================
+
+whole file                        before     after
+cues                                 392       341
+one-word cues                         73        32
+shorter than min duration             78        20
+ending on a function word             30        15
+blank flashes (0.1-0.6 s)             80         0
+sentences (translation units)                  275
+
+----------------------------------------------------------------------------------------------------
+BEFORE (old script) - first 240 s
+----------------------------------------------------------------------------------------------------
+00:01,030 - 00:02,030  what
+00:02,630 - 00:04,330  we're
+00:05,370 - 00:09,930  trying to do is just trying to get a timeline okay so i want to start back with what
+00:09,970 - 00:16,450  time when did you uh move in with your mom again oh
+00:16,490 - 00:19,070  wow um how long goes that when
+00:22,510 - 00:28,310  did you realize that your mom was missing i got out of jail on the 5th oh wait that's
+00:28,350 - 00:30,690  right you yeah you were arrested on okay
+00:38,000 - 00:41,640  when did you get out of jail from harris county at 2 30 a.m I
+00:43,320 - 00:44,500  took a taxi home.
+00:45,500 - 00:46,520  I went
+00:47,140 - 00:48,700  in the house and everything was fine.
+00:48,740 - 00:51,080  I figured, you know, I just went to my room.
+00:51,260 - 00:53,560  Okay, so when did you discover that your mom was missing?
+00:53,600 - 00:54,460  The next morning.
+00:54,500 - 00:55,520  September 6th?
+00:55,600 - 00:55,880  Mm-hmm.
+00:55,920 - 00:56,920  How
+00:59,060 - 01:00,520  did you determine that she was missing?
+01:00,680 - 01:03,620  Because I'm nosy, and I mean, the car is there.
+01:03,780 - 01:07,380  My mom, this right here, that trips me out more than anything.
+01:07,420 - 01:10,690  Like, I'm freaking out behind her car, and she,
+01:10,730 - 01:12,670  I looked through her, she has this little blue bag,
+01:12,710 - 01:13,450  and I looked through it.
+01:13,490 - 01:16,860  her wallet was there, all her identification,
+01:17,350 - 01:19,590  down to her pills.
+01:19,670 - 01:22,970  I mean, everything except her money.
+01:23,010 - 01:24,220  Her money was gone.
+01:24,300 - 01:25,300  And
+01:25,500 - 01:29,090  I know my mom had to have had at least, because rent was due,
+01:29,130 - 01:32,530  and I ended up having to pay the rent.
+01:32,610 - 01:36,790  And I know she had to have at least money for the rent.
+01:37,380 - 01:38,980  Me and my mom, I love her.
+01:39,020 - 01:39,620  I do.
+01:39,660 - 01:40,860  I really love my mother.
+01:40,920 - 01:47,410  But it's a very distant thing like i keep myself very closed off because i have
+01:47,450 - 01:53,040  to be that way with her if i'm not she will literally like there's days when i won't
+01:53,080 - 01:57,600  even answer my phone you know because she's just crazy with it she calls me constantly
+01:57,640 - 02:01,340  so oh it's like did you have money for your bond or did you have someone bond you i had
+02:01,380 - 02:06,500  money for it what where'd you go when you got out of jail on the fifth i came home that's
+02:06,540 - 02:07,800  when i came home and
+02:09,250 - 02:14,720  i went in the house and she wasn't there and i I'm really upset.
+02:14,860 - 02:18,000  My mom, the last conversation I had with her was about drugs.
+02:18,260 - 02:20,050  It really breaks my heart.
+02:20,150 - 02:21,150  I
+02:24,230 - 02:27,310  want my mom to be okay, but I
+02:28,160 - 02:30,240  always say that, but, and people hear it, you know,
+02:30,280 - 02:31,580  and they're like, why do you always say that?
+02:31,620 - 02:33,720  I just, I have a horrible, horrible feeling.
+02:34,480 - 02:35,360  Horrible feeling.
+02:35,400 - 02:36,140  What do you mean?
+02:36,180 - 02:38,080  Because, I mean, look at people who do drugs,
+02:38,120 - 02:38,400  you know?
+02:38,440 - 02:41,530  My mom, all it would take, you have no idea what this,
+02:41,610 - 02:42,710  on her, oh my God.
+02:42,770 - 02:43,190  What do you mean?
+02:43,230 - 02:49,200  her mouth is horrible she talks so much crap like threatening like i'm gonna shoot you
+02:49,240 - 02:54,460  crap like horrible stuff and i told her i always told her mama you're gonna handle somebody
+02:54,500 - 02:58,450  the way you handle me and they're not gonna be like me i
+02:59,140 - 03:02,940  love you i'm your daughter i understand you're crazy other people aren't gonna understand
+03:02,980 - 03:08,020  that and they're gonna somebody's gonna hurt you and she doesn't she don't realize she
+03:08,060 - 03:12,060  thinks she's superman you know she thinks she can talk to anybody and everybody however
+03:12,100 - 03:17,180  she wants to and she does believe me she handles a whole lot of people badly now and
+03:17,390 - 03:21,190  that's what scares me and i always you know she's always said you know she her mouth
+03:21,230 - 03:25,070  is going to get her in trouble and when you're high and you're hanging on high people
+03:25,110 - 03:30,490  and you talk crap you get beat on i mean i've seen it you know i've been through things
+03:30,530 - 03:34,190  i mean i've seen horrible things happen with these drugs um
+03:35,710 - 03:36,710  where
+03:38,180 - 03:40,820  do you think your mom is now if we to go look for her?
+03:40,860 - 03:41,860  Where should we go look?
+03:42,720 - 03:44,360  If I knew I'd be there.
+03:45,060 - 03:46,180  You don't have any idea?
+03:46,300 - 03:47,300  I have no clue.
+03:47,920 - 03:49,960  That's why I feel so bad.
+03:50,040 - 03:52,740  Where could she have gone if she had just walked out the door?
+03:53,180 - 03:55,140  Because she didn't take her car or anything else.
+03:55,180 - 03:56,440  Where could she have just walked to?
+03:56,720 - 03:57,760  If she were to walk somewhere.
+03:57,800 - 03:59,160  I don't ever walk anywhere out here.
+03:59,820 - 04:03,040  You don't have any idea where she could have just walked to?
+
+----------------------------------------------------------------------------------------------------
+AFTER (Lisan) - first 240 s
+----------------------------------------------------------------------------------------------------
+00:00,980 - 00:03,430  What we're
+00:05,320 - 00:07,754  trying to do is just trying / to get a timeline
+00:07,838 - 00:10,509  okay so I want / to start back with what time
+00:10,593 - 00:15,992  when did you uh / move in with your mom again
+00:16,076 - 00:19,420  oh wow um how long goes that when
+00:22,460 - 00:27,214  did you realize that your mom was missing / I got out of jail on the 5th
+00:27,298 - 00:31,040  oh wait that's right you / yeah you were arrested on okay.
+00:37,950 - 00:41,990  When did you get out of jail / from harris county at 2 30 a.m. I
+00:43,270 - 00:44,850  took a taxi home.
+00:45,450 - 00:48,656  I went in the house / and everything was fine.
+00:48,740 - 00:51,176  I figured, you know, / I just went to my room.
+00:51,260 - 00:53,516  Okay, so when did you discover / that your mom was missing?
+00:53,600 - 00:54,416  The next morning.
+00:54,500 - 00:55,836  September 6th? / Mm-hmm.
+00:55,920 - 00:57,270  How
+00:59,010 - 01:00,596  did you determine that she was missing?
+01:00,680 - 01:03,646  Because I'm nosy, / and I mean, the car is there.
+01:03,730 - 01:07,336  My mom, this right here, / that trips me out more than anything.
+01:07,420 - 01:10,646  Like, I'm freaking out / behind her car, and she,
+01:10,730 - 01:12,626  I looked through her, / she has this little blue bag,
+01:12,710 - 01:13,406  and I looked through it.
+01:13,490 - 01:17,216  her wallet was there, / all her identification,
+01:17,300 - 01:19,586  down to her pills.
+01:19,670 - 01:22,926  I mean, everything except her money.
+01:23,010 - 01:24,216  Her money was gone.
+01:24,300 - 01:27,732  And I know my mom / had to have had at least,
+01:27,816 - 01:32,526  because rent was due, / and I ended up having to pay the rent.
+01:32,610 - 01:37,246  And I know she had to have at least / money for the rent.
+01:37,330 - 01:38,936  Me and my mom, I love her.
+01:39,020 - 01:40,836  I do. / I really love my mother.
+01:40,920 - 01:46,109  But it's a very distant thing like / I keep myself very closed off
+01:46,193 - 01:51,246  because I have to be that way with her / if I'm not she will literally like
+01:51,330 - 01:54,555  there's days when I won't even / answer my phone you know
+01:54,639 - 01:57,556  because she's just crazy / with it she calls me constantly
+01:57,640 - 01:59,616  so oh it's like did you / have money for your bond
+01:59,700 - 02:03,173  or did you have someone bond you / I had money for it what where'd you go
+02:03,257 - 02:08,150  when you got out of jail on the fifth / I came home that's when I came home and
+02:09,200 - 02:14,726  I went in the house and she wasn't there / and I I'm really upset.
+02:14,810 - 02:18,176  My mom, the last conversation / I had with her was about drugs.
+02:18,260 - 02:20,050  It really breaks my heart.
+02:20,134 - 02:21,500  I
+02:24,180 - 02:28,756  want my mom to be okay, / but I always say that,
+02:28,840 - 02:30,196  but, and people hear it, you know,
+02:30,280 - 02:31,536  and they're like, / why do you always say that?
+02:31,620 - 02:34,346  I just, I have a horrible, / horrible feeling.
+02:34,430 - 02:36,096  Horrible feeling. / What do you mean?
+02:36,180 - 02:38,356  Because, I mean, look at people / who do drugs, you know?
+02:38,440 - 02:39,873  My mom, all it would take,
+02:39,957 - 02:42,686  you have no idea what this, / on her, oh my God.
+02:42,770 - 02:43,146  What do you mean?
+02:43,230 - 02:47,744  Her mouth is horrible she talks / so much crap like threatening like
+02:47,828 - 02:50,574  I'm gonna shoot you / crap like horrible stuff
+02:50,658 - 02:52,731  and I told her I always told her mama
+02:52,815 - 02:55,941  you're gonna handle somebody / the way you handle me
+02:56,025 - 03:00,196  and they're not gonna be like me / I love you I'm your daughter
+03:00,280 - 03:02,896  I understand you're crazy / other people aren't gonna understand
+03:02,980 - 03:05,735  that and they're gonna somebody's / gonna hurt you
+03:05,819 - 03:08,294  and she doesn't she don't realize / she thinks
+03:08,378 - 03:10,976  she's superman you know / she thinks she can talk to anybody
+03:11,060 - 03:14,227  and everybody however she wants / to and she does believe me
+03:14,311 - 03:18,290  she handles a whole lot of people / badly now and that's what scares me
+03:18,374 - 03:20,480  and I always you know / she's always said you know
+03:20,564 - 03:22,530  she her mouth / is going to get her in trouble
+03:22,614 - 03:25,026  and when you're high / and you're hanging on high people
+03:25,110 - 03:27,533  and you talk crap you get beat on I mean
+03:27,617 - 03:30,873  I've seen it you know / I've been through things I mean
+03:30,957 - 03:34,540  I've seen horrible things / happen with these drugs um.
+03:35,660 - 03:37,060  Where
+03:38,130 - 03:40,776  do you think your mom is now / if we to go look for her?
+03:40,860 - 03:42,586  Where should we go look?
+03:42,670 - 03:44,926  If I knew I'd be there.
+03:45,010 - 03:47,786  You don't have any idea? / I have no clue.
+03:47,870 - 03:49,956  That's why I feel so bad.
+03:50,040 - 03:53,096  Where could she have gone / if she had just walked out the door?
+03:53,180 - 03:55,096  Because she didn't take / her car or anything else.
+03:55,180 - 03:56,636  Where could she have just walked to?
+03:56,720 - 03:59,736  If she were to walk somewhere. / I don't ever walk anywhere out here.
+03:59,820 - 04:03,016  You don't have any idea where / she could have just walked to?
+
+----------------------------------------------------------------------------------------------------
+TRANSLATION UNITS BEFORE (old script: each line was translated on its own, then the
+translation was cut again by character count)
+----------------------------------------------------------------------------------------------------
+[  0] what we're trying to do is just trying to get a timeline okay so i want to start back with what time when did you uh move in with your mom again oh wow um how long goes that when
+[  1] did you realize that your mom was missing i got out of jail on the 5th oh wait that's right you yeah you were arrested on okay
+[  2] when did you get out of jail from harris county at 2 30 a.m I
+[  3] took a taxi home.
+[  4] I went in the house and everything was fine.
+[  5] I figured, you know, I just went to my room.
+[  6] Okay, so when did you discover that your mom was missing?
+[  7] The next morning.
+[  8] September 6th?
+[  9] Mm-hmm.
+[ 10] How
+[ 11] did you determine that she was missing?
+[ 12] Because I'm nosy, and I mean, the car is there.
+[ 13] My mom, this right here, that trips me out more than anything.
+[ 14] Like, I'm freaking out behind her car, and she, I looked through her, she has this little blue bag, and I looked through it.
+      ...
+
+----------------------------------------------------------------------------------------------------
+SENTENCES AFTER (what the translator receives; ' | ' marks the cue boundaries inside a
+sentence; the translator returns one segment per cue, so no cue ever mixes two sentences)
+----------------------------------------------------------------------------------------------------
+[  0] What we're | trying to do is just trying to get a timeline | okay so I want to start back with what time | when did you uh move in with your mom again | oh wow um how long goes that when
+[  1] did you realize that your mom was missing I got out of jail on the 5th | oh wait that's right you yeah you were arrested on okay.
+[  2] When did you get out of jail from harris county at 2 30 a.m. I | took a taxi home.
+[  3] I went in the house and everything was fine.
+[  4] I figured, you know, I just went to my room.
+[  5] Okay, so when did you discover that your mom was missing?
+[  6] The next morning.
+[  7] September 6th?
+[  8] Mm-hmm.
+[  9] How | did you determine that she was missing?
+[ 10] Because I'm nosy, and I mean, the car is there.
+[ 11] My mom, this right here, that trips me out more than anything.
+[ 12] Like, I'm freaking out behind her car, and she, | I looked through her, she has this little blue bag, | and I looked through it.
+[ 13] her wallet was there, all her identification, | down to her pills.
+[ 14] I mean, everything except her money.
+[ 15] Her money was gone.
+[ 16] And I know my mom had to have had at least, | because rent was due, and I ended up having to pay the rent.
+[ 17] And I know she had to have at least money for the rent.
+[ 18] Me and my mom, I love her.
+[ 19] I do.
+[ 20] I really love my mother.
+[ 21] But it's a very distant thing like I keep myself very closed off | because I have to be that way with her if I'm not she will literally like | there's days when I won't even answer my phone you know | because she's just crazy with it she calls me constantly
+[ 22] so oh it's like did you have money for your bond | or did you have someone bond you I had money for it what where'd you go | when you got out of jail on the fifth I came home that's when I came home and | I went in the house and she wasn't there and I I'm really upset.
+[ 23] My mom, the last conversation I had with her was about drugs.
+[ 24] It really breaks my heart.
+[ 25] I | want my mom to be okay, but I always say that, | but, and people hear it, you know, | and they're like, why do you always say that?
+[ 26] I just, I have a horrible, horrible feeling.
+[ 27] Horrible feeling.
+[ 28] What do you mean?
+[ 29] Because, I mean, look at people who do drugs, you know?
+[ 30] My mom, all it would take, | you have no idea what this, on her, oh my God.
+[ 31] What do you mean?
+[ 32] Her mouth is horrible she talks so much crap like threatening like | I'm gonna shoot you crap like horrible stuff | and I told her I always told her mama | you're gonna handle somebody the way you handle me | and they're not gonna be like me I love you I'm your daughter | I understand you're crazy other people aren't gonna understand
+[ 33] that and they're gonna somebody's gonna hurt you | and she doesn't she don't realize she thinks | she's superman you know she thinks she can talk to anybody | and everybody however she wants to and she does believe me | she handles a whole lot of people badly now and that's what scares me
+[ 34] and I always you know she's always said you know | she her mouth is going to get her in trouble | and when you're high and you're hanging on high people | and you talk crap you get beat on I mean | I've seen it you know I've been through things I mean | I've seen horrible things happen with these drugs um.
+[ 35] Where | do you think your mom is now if we to go look for her?
+[ 36] Where should we go look?
+[ 37] If I knew I'd be there.
+[ 38] You don't have any idea?
+[ 39] I have no clue.
+[ 40] That's why I feel so bad.
+[ 41] Where could she have gone if she had just walked out the door?
+[ 42] Because she didn't take her car or anything else.
+[ 43] Where could she have just walked to?
+[ 44] If she were to walk somewhere.
+[ 45] I don't ever walk anywhere out here.
+[ 46] You don't have any idea where she could have just walked to?

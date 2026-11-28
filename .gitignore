@@ -1,0 +1,34 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build artefacts
+build/
+dist/
+*.spec
+
+# Portable ffmpeg downloaded by the Windows installer
+tools/ffmpeg/
+
+# Lisan work folders and logs
+.lisan/
+*.log
+
+# Your own test media (keep videos out of the repository)
+/samples/
+
+# Editors and OS clutter
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
